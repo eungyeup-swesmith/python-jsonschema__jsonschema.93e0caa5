@@ -159,7 +159,7 @@ def maximum(validator, maximum, instance, schema):
     if not validator.is_type(instance, "number"):
         return
 
-    if instance > maximum:
+    if instance >= maximum:
         message = f"{instance!r} is greater than the maximum of {maximum!r}"
         yield ValidationError(message)
 
