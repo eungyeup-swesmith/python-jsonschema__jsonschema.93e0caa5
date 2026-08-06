@@ -100,7 +100,7 @@ def contains(validator, contains, instance, schema):
     for each in instance:
         if contains_validator.is_valid(each):
             matches += 1
-            if matches > max_contains:
+            if matches >= max_contains:
                 yield ValidationError(
                     "Too many items match the given schema "
                     f"(expected at most {max_contains})",
