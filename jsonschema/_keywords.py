@@ -26,7 +26,7 @@ def patternProperties(validator, patternProperties, instance, schema):
 
 
 def propertyNames(validator, propertyNames, instance, schema):
-    if not validator.is_type(instance, "object"):
+    if not validator.is_type(instance, "object") or len(instance) == 1:
         return
 
     for property in instance:
