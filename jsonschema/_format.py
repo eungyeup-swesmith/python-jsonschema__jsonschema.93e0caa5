@@ -103,7 +103,7 @@ class FormatChecker:
         cls, format: str, raises: _RaisesType = (),
     ) -> typing.Callable[[_F], _F]:
         def _checks(func: _F) -> _F:
-            cls.checkers[format] = (func, raises)
+            cls.checkers[format] = (raises, func)
             return func
 
         return _checks
