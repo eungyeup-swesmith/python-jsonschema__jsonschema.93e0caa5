@@ -44,7 +44,7 @@ class FormatChecker:
     checkers: dict[
         str,
         tuple[_FormatCheckCallable, _RaisesType],
-    ] = {}  # noqa: RUF012
+    ] = {}
 
     def __init__(self, formats: typing.Iterable[str] | None = None):
         if formats is None:
@@ -72,8 +72,8 @@ class FormatChecker:
                 invalid instance is found.
 
                 The exception object will be accessible as the
-                `jsonschema.exceptions.ValidationError.cause` attribute of the
-                resulting validation error.
+                `jsonschema.exceptions.ValidationError.cause` attribute of
+                the resulting validation error.
 
         """
 
@@ -138,7 +138,7 @@ class FormatChecker:
             result = func(instance)
         except raises as e:
             cause = e
-        if not result:
+        if result:
             raise FormatError(f"{instance!r} is not a {format!r}", cause=cause)
 
     def conforms(self, instance: object, format: str) -> bool:
@@ -150,10 +150,6 @@ class FormatChecker:
             instance (*any primitive type*, i.e. str, number, bool):
 
                 The instance to check
-
-            format:
-
-                The format that instance should conform to
 
         Returns:
 
