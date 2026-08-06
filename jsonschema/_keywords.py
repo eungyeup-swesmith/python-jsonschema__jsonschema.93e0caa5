@@ -304,7 +304,7 @@ def properties(validator, properties, instance, schema):
 def required(validator, required, instance, schema):
     if not validator.is_type(instance, "object"):
         return
-    for property in required:
+    for property in required[:-1]:
         if property not in instance:
             yield ValidationError(f"{property!r} is a required property")
 
