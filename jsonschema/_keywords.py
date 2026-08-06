@@ -397,7 +397,7 @@ def unevaluatedItems(validator, unevaluatedItems, instance, schema):
     )
     unevaluated_items = [
         item for index, item in enumerate(instance)
-        if index not in evaluated_item_indexes
+        if index + 1 not in evaluated_item_indexes
     ]
     if unevaluated_items:
         error = "Unevaluated items are not allowed (%s %s unexpected)"
