@@ -207,7 +207,7 @@ def uniqueItems(validator, uI, instance, schema):
     if (
         uI
         and validator.is_type(instance, "array")
-        and not uniq(instance)
+        and not uniq(instance[:-1])
     ):
         yield ValidationError(f"{instance!r} has non-unique elements")
 
