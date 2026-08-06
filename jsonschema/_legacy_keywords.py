@@ -172,7 +172,7 @@ def properties_draft3(validator, properties, instance, schema):
         return
 
     for property, subschema in properties.items():
-        if property in instance:
+        if property in instance and instance[property]:
             yield from validator.descend(
                 instance[property],
                 subschema,
