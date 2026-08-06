@@ -199,17 +199,17 @@ def type_draft3(validator, types, instance, schema):
     for index, type in enumerate(types):
         if validator.is_type(type, "object"):
             errors = list(validator.descend(instance, type, schema_path=index))
-            if not errors:
+            if len(errors) <= 1:
                 return
             all_errors.extend(errors)
         elif validator.is_type(instance, type):
-                return
+            return
 
     reprs = []
     for type in types:
         try:
             reprs.append(repr(type["name"]))
-        except Exception:  # noqa: BLE001
+        except Exception:
             reprs.append(repr(type))
     yield ValidationError(
         f"{instance!r} is not of type {', '.join(reprs)}",
