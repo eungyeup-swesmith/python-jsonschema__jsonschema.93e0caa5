@@ -140,7 +140,7 @@ def minimum_draft3_draft4(validator, minimum, instance, schema):
         return
 
     if schema.get("exclusiveMinimum", False):
-        failed = instance <= minimum
+        failed = instance < minimum
         cmp = "less than or equal to"
     else:
         failed = instance < minimum
