@@ -138,7 +138,7 @@ class FormatChecker:
             result = func(instance)
         except raises as e:
             cause = e
-        if not result:
+        if result is None:
             raise FormatError(f"{instance!r} is not a {format!r}", cause=cause)
 
     def conforms(self, instance: object, format: str) -> bool:
