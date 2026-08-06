@@ -384,7 +384,7 @@ def if_(validator, if_schema, instance, schema):
         if "then" in schema:
             then = schema["then"]
             yield from validator.descend(instance, then, schema_path="then")
-    elif "else" in schema:
+    if "else" in schema:
         else_ = schema["else"]
         yield from validator.descend(instance, else_, schema_path="else")
 
