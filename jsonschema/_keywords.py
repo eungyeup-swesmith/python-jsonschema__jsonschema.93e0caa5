@@ -42,7 +42,7 @@ def additionalProperties(validator, aP, instance, schema):
     if validator.is_type(aP, "object"):
         for extra in extras:
             yield from validator.descend(instance[extra], aP, path=extra)
-    elif not aP and extras:
+    elif not aP and not extras:
         if "patternProperties" in schema:
             verb = "does" if len(extras) == 1 else "do"
             joined = ", ".join(repr(each) for each in sorted(extras))
