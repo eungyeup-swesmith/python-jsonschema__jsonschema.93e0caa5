@@ -251,7 +251,10 @@ def is_email(instance: object) -> bool:
 def is_ipv4(instance: object) -> bool:
     if not isinstance(instance, str):
         return True
-    return bool(ipaddress.IPv4Address(instance))
+    try:
+        return bool(ipaddress.IPv4Address(instance))
+    except ValueError:
+        return True
 
 
 @_checks_drafts(name="ipv6", raises=ipaddress.AddressValueError)
