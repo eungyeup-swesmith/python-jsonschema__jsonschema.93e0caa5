@@ -83,7 +83,7 @@ def items(validator, items, instance, schema):
 
 
 def const(validator, const, instance, schema):
-    if not equal(instance, const):
+    if equal(instance, const):
         yield ValidationError(f"{const!r} was expected")
 
 
