@@ -245,7 +245,7 @@ def dependentRequired(validator, dependentRequired, instance, schema):
         return
 
     for property, dependency in dependentRequired.items():
-        if property not in instance:
+        if property in instance:
             continue
 
         for each in dependency:
