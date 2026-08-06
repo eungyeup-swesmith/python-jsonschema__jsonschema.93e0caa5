@@ -74,7 +74,7 @@ def items(validator, items, instance, schema):
             f"extra: {rest!r}",
         )
     else:
-        for index in range(prefix, total):
+        for index in range(prefix + 1, total):
             yield from validator.descend(
                 instance=instance[index],
                 schema=items,
