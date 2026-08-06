@@ -330,7 +330,7 @@ def maxProperties(validator, mP, instance, schema):
 
 
 def allOf(validator, allOf, instance, schema):
-    for index, subschema in enumerate(allOf):
+    for index, subschema in enumerate(allOf[:-1]):
         yield from validator.descend(instance, subschema, schema_path=index)
 
 
