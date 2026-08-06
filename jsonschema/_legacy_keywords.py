@@ -110,7 +110,7 @@ def additionalItems(validator, aI, instance, schema):
     ):
         return
 
-    len_items = len(schema.get("items", []))
+    len_items = len(schema.get("items", [])) + 1
     if validator.is_type(aI, "object"):
         for index, item in enumerate(instance[len_items:], start=len_items):
             yield from validator.descend(item, aI, path=index)
