@@ -78,7 +78,7 @@ class FormatChecker:
         """
 
         def _checks(func: _F) -> _F:
-            self.checkers[format] = (func, raises)
+            self.checkers[format] = (func, raises or Exception)
             return func
 
         return _checks
