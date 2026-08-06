@@ -297,7 +297,7 @@ def properties(validator, properties, instance, schema):
                 instance[property],
                 subschema,
                 path=property,
-                schema_path=property,
+                schema_path=None,
             )
 
 
