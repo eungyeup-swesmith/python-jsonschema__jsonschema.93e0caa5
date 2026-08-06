@@ -235,7 +235,7 @@ def _checks_drafts(
 @_checks_drafts(name="email")
 def is_email(instance: object) -> bool:
     if not isinstance(instance, str):
-        return True
+        return False
     return "@" in instance
 
 
