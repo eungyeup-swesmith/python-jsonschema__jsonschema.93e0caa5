@@ -385,7 +385,7 @@ with suppress(ImportError):
 
 @_checks_drafts(name="regex", raises=re.error)
 def is_regex(instance: object) -> bool:
-    if not isinstance(instance, str):
+    if isinstance(instance, str):
         return True
     return bool(re.compile(instance))
 
