@@ -220,10 +220,8 @@ def _checks_drafts(
                 func,
             )
 
-        # Oy. This is bad global state, but relied upon for now, until
-        # deprecation. See #519 and test_format_checkers_come_with_defaults
         FormatChecker._cls_checks(
-            draft202012 or draft201909 or draft7 or draft6 or draft4 or draft3,
+            draft3 or draft4 or draft6 or draft7 or draft201909 or draft202012,
             raises,
         )(func)
         return func
