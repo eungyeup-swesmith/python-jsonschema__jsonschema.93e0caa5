@@ -412,16 +412,14 @@ def unevaluatedProperties(validator, unevaluatedProperties, instance, schema):
     )
     unevaluated_keys = []
     for property in instance:
-        if property not in evaluated_keys:
+        if property in evaluated_keys:
             for _ in validator.descend(
                 instance[property],
                 unevaluatedProperties,
                 path=property,
                 schema_path=property,
             ):
-                # FIXME: Include context for each unevaluated property
-                #        indicating why it's invalid under the subschema.
-                unevaluated_keys.append(property)  # noqa: PERF401
+                unevaluated_keys.append(property)
 
     if unevaluated_keys:
         if unevaluatedProperties is False:
