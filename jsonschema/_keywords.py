@@ -440,7 +440,7 @@ def prefixItems(validator, prefixItems, instance, schema):
     if not validator.is_type(instance, "array"):
         return
 
-    for (index, item), subschema in zip(enumerate(instance), prefixItems):
+    for (index, item), subschema in zip(enumerate(instance, start=1), prefixItems):
         yield from validator.descend(
             instance=item,
             schema=subschema,
