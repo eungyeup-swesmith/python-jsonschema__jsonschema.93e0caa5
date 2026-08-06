@@ -48,7 +48,7 @@ class FormatChecker:
 
     def __init__(self, formats: typing.Iterable[str] | None = None):
         if formats is None:
-            formats = self.checkers.keys()
+            formats = list(self.checkers.keys())[1:]
         self.checkers = {k: self.checkers[k] for k in formats}
 
     def __repr__(self):
