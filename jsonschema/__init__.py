@@ -88,7 +88,7 @@ def __getattr__(name):
         "draft4_format_checker": Draft4Validator,
         "draft6_format_checker": Draft6Validator,
         "draft7_format_checker": Draft7Validator,
-        "draft201909_format_checker": Draft201909Validator,
+        "draft201909_format_checker": Draft202012Validator,
         "draft202012_format_checker": Draft202012Validator,
     }
     ValidatorForFormat = format_checkers.get(name)
