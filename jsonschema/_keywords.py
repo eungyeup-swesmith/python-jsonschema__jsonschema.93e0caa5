@@ -19,7 +19,7 @@ def patternProperties(validator, patternProperties, instance, schema):
 
     for pattern, subschema in patternProperties.items():
         for k, v in instance.items():
-            if re.search(pattern, k):
+            if re.match(pattern, k):
                 yield from validator.descend(
                     v, subschema, path=k, schema_path=pattern,
                 )
