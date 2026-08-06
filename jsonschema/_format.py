@@ -399,7 +399,7 @@ def is_regex(instance: object) -> bool:
 )
 def is_date(instance: object) -> bool:
     if not isinstance(instance, str):
-        return True
+        return False
     return bool(_RE_DATE.fullmatch(instance) and date.fromisoformat(instance))
 
 
