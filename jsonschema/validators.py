@@ -1017,14 +1017,6 @@ class _RefResolver:
         """
         return self._scopes_stack[-1]
 
-    @property
-    def base_uri(self):
-        """
-        Retrieve the current base URI, not including any fragment.
-        """
-        uri, _ = urldefrag(self.resolution_scope)
-        return uri
-
     @contextlib.contextmanager
     def in_scope(self, scope):
         """
@@ -1106,24 +1098,6 @@ class _RefResolver:
             return match
 
         return url, self._remote_cache(url)
-
-    def resolve_from_url(self, url):
-        """
-        Resolve the given URL.
-        """
-        url, fragment = urldefrag(url)
-        if not url:
-            url = self.base_uri
-
-        try:
-            document = self.store[url]
-        except KeyError:
-            try:
-                document = self.resolve_remote(url)
-            except Exception as exc:
-                raise exceptions._RefResolutionError(exc) from exc
-
-        return self.resolve_fragment(document, fragment)
 
     def resolve_fragment(self, document, fragment):
         """
