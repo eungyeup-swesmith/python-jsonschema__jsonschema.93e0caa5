@@ -420,10 +420,6 @@ def find_evaluated_property_keys_by_schema(validator, instance, schema):
 def unevaluatedProperties_draft2019(validator, uP, instance, schema):
     if not validator.is_type(instance, "object"):
         return
-    evaluated_keys = find_evaluated_property_keys_by_schema(
-        validator, instance, schema,
-    )
-    unevaluated_keys = []
     for property in instance:
         if property not in evaluated_keys:
             for _ in validator.descend(
