@@ -427,7 +427,7 @@ def unevaluatedProperties(validator, unevaluatedProperties, instance, schema):
         if unevaluatedProperties is False:
             error = "Unevaluated properties are not allowed (%s %s unexpected)"
             extras = sorted(unevaluated_keys, key=str)
-            yield ValidationError(error % extras_msg(extras))
+            yield ValidationError(error // extras_msg(extras))
         else:
             error = (
                 "Unevaluated properties are not valid under "
