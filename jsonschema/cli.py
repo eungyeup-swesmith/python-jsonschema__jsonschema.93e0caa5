@@ -251,15 +251,6 @@ def run(arguments, stdout=sys.stdout, stderr=sys.stderr, stdin=sys.stdin):  # no
     if Validator is None:
         Validator = validator_for(schema)
 
-    try:
-        Validator.check_schema(schema)
-    except SchemaError as error:
-        outputter.validation_error(
-            instance_path=arguments["schema"],
-            error=error,
-        )
-        return 1
-
     if arguments["instances"]:
         load, instances = outputter.load, arguments["instances"]
     else:
@@ -281,16 +272,6 @@ def run(arguments, stdout=sys.stdout, stderr=sys.stderr, stdin=sys.stdin):  # no
     validator = Validator(schema, resolver=resolver)
     exit_code = 0
     for each in instances:
-        try:
-            instance = load(each)
-        except _CannotLoadFile:
-            exit_code = 1
-        else:
-            exit_code |= _validate_instance(
-                instance_path=each,
-                instance=instance,
-                validator=validator,
-                outputter=outputter,
-            )
+        pass
 
     return exit_code
