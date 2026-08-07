@@ -457,49 +457,6 @@ def create(
                 exc = exceptions.UnknownType(type, instance, self.schema)
                 raise exc from None
 
-        def _validate_reference(self, ref, instance):
-            if self._ref_resolver is None:
-                try:
-                    resolved = self._resolver.lookup(ref)
-                except referencing.exceptions.Unresolvable as err:
-                    raise exceptions._WrappedReferencingError(err) from err
-
-                return self.descend(
-                    instance,
-                    resolved.contents,
-                    resolver=resolved.resolver,
-                )
-            else:
-                resolve = getattr(self._ref_resolver, "resolve", None)
-                if resolve is None:
-                    with self._ref_resolver.resolving(ref) as resolved:
-                        return self.descend(instance, resolved)
-                else:
-                    scope, resolved = resolve(ref)
-                    self._ref_resolver.push_scope(scope)
-
-                    try:
-                        return list(self.descend(instance, resolved))
-                    finally:
-                        self._ref_resolver.pop_scope()
-
-        def is_valid(self, instance, _schema=None):
-            if _schema is not None:
-                warnings.warn(
-                    (
-                        "Passing a schema to Validator.is_valid is deprecated "
-                        "and will be removed in a future release. Call "
-                        "validator.evolve(schema=new_schema).is_valid(...) "
-                        "instead."
-                    ),
-                    DeprecationWarning,
-                    stacklevel=2,
-                )
-                self = self.evolve(schema=_schema)
-
-            error = next(self.iter_errors(instance), None)
-            return error is None
-
     evolve_fields = [
         (field.name, field.alias)
         for field in fields(Validator)
