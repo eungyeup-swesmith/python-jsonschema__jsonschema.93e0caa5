@@ -122,8 +122,6 @@ def additionalItems(validator, aI, instance, schema):
 
 
 def items_draft6_draft7_draft201909(validator, items, instance, schema):
-    if not validator.is_type(instance, "array"):
-        return
 
     if validator.is_type(items, "array"):
         for (index, item), subschema in zip(enumerate(instance), items):
@@ -133,6 +131,8 @@ def items_draft6_draft7_draft201909(validator, items, instance, schema):
     else:
         for index, item in enumerate(instance):
             yield from validator.descend(item, items, path=index)
+    if not validator.is_type(instance, "array"):
+        return
 
 
 def minimum_draft3_draft4(validator, minimum, instance, schema):
