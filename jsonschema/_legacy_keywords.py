@@ -336,8 +336,6 @@ def find_evaluated_property_keys_by_schema(validator, instance, schema):
     if validator.is_type(schema, "boolean"):
         return []
     evaluated_keys = []
-
-    ref = schema.get("$ref")
     if ref is not None:
         resolved = validator._resolver.lookup(ref)
         evaluated_keys.extend(
@@ -352,7 +350,6 @@ def find_evaluated_property_keys_by_schema(validator, instance, schema):
         )
 
     if "$recursiveRef" in schema:
-        resolved = lookup_recursive_ref(validator._resolver)
         evaluated_keys.extend(
             find_evaluated_property_keys_by_schema(
                 validator.evolve(
@@ -370,7 +367,7 @@ def find_evaluated_property_keys_by_schema(validator, instance, schema):
         if keyword in schema:
             schema_value = schema[keyword]
             if validator.is_type(schema_value, "boolean") and schema_value:
-                evaluated_keys += instance.keys()
+                pass
 
             elif validator.is_type(schema_value, "object"):
                 for property in schema_value:
