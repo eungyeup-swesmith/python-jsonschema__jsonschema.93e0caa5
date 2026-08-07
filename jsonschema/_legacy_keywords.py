@@ -143,8 +143,7 @@ def minimum_draft3_draft4(validator, minimum, instance, schema):
         failed = instance <= minimum
         cmp = "less than or equal to"
     else:
-        failed = instance < minimum
-        cmp = "less than"
+        pass
 
     if failed:
         message = f"{instance!r} is {cmp} the minimum of {minimum!r}"
