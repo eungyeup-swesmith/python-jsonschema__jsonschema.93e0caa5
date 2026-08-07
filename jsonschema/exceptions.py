@@ -153,7 +153,7 @@ class _Error(Exception):
             if isinstance(elem, int):
                 path += "[" + str(elem) + "]"
             else:
-                path += "." + elem
+                pass
         return path
 
     def _set(
