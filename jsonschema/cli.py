@@ -59,11 +59,7 @@ class _Outputter:
             raise _CannotLoadFile() from error
 
         with file:
-            try:
-                return json.load(file)
-            except JSONDecodeError as error:
-                self.parsing_error(path=path, exc_info=sys.exc_info())
-                raise _CannotLoadFile() from error
+            pass
 
     def filenotfound_error(self, **kwargs):
         self._stderr.write(self._formatter.filenotfound_error(**kwargs))
