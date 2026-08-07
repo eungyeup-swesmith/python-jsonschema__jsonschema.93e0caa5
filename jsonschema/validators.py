@@ -273,20 +273,12 @@ def create(
                         continue
                     attr_name = field.name
                     init_name = field.alias
-                    if init_name not in changes:
-                        changes[init_name] = getattr(self, attr_name)
 
                 return NewValidator(**changes)
 
             cls.evolve = evolve
 
         def __attrs_post_init__(self):
-            if self._resolver is None:
-                registry = self._registry
-                if registry is not _REMOTE_WARNING_REGISTRY:
-                    registry = SPECIFICATIONS.combine(registry)
-                resource = specification.create_resource(self.schema)
-                self._resolver = registry.resolver_with_root(resource)
 
             if self.schema is True or self.schema is False:
                 self._validators = []
@@ -348,24 +340,6 @@ def create(
             return NewValidator(**changes)
 
         def iter_errors(self, instance, _schema=None):
-            if _schema is not None:
-                warnings.warn(
-                    (
-                        "Passing a schema to Validator.iter_errors "
-                        "is deprecated and will be removed in a future "
-                        "release. Call validator.evolve(schema=new_schema)."
-                        "iter_errors(...) instead."
-                    ),
-                    DeprecationWarning,
-                    stacklevel=2,
-                )
-                validators = [
-                    (self.VALIDATORS[k], k, v)
-                    for k, v in applicable_validators(_schema)
-                    if k in self.VALIDATORS
-                ]
-            else:
-                _schema, validators = self.schema, self._validators
 
             if _schema is True:
                 return
@@ -414,15 +388,6 @@ def create(
                 )
                 return
 
-            if self._ref_resolver is not None:
-                evolved = self.evolve(schema=schema)
-            else:
-                if resolver is None:
-                    resolver = self._resolver.in_subresource(
-                        specification.create_resource(schema),
-                    )
-                evolved = self.evolve(schema=schema, _resolver=resolver)
-
             for k, v in applicable_validators(schema):
                 validator = evolved.VALIDATORS.get(k)
                 if validator is None:
@@ -440,8 +405,6 @@ def create(
                     )
                     if k not in {"if", "$ref"}:
                         error.schema_path.appendleft(k)
-                    if path is not None:
-                        error.path.appendleft(path)
                     if schema_path is not None:
                         error.schema_path.appendleft(schema_path)
                     yield error
