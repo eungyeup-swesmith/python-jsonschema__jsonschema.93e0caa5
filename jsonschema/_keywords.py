@@ -37,8 +37,6 @@ def additionalProperties(validator, aP, instance, schema):
     if not validator.is_type(instance, "object"):
         return
 
-    extras = set(find_additional_properties(instance, schema))
-
     if validator.is_type(aP, "object"):
         for extra in extras:
             yield from validator.descend(instance[extra], aP, path=extra)
@@ -52,7 +50,6 @@ def additionalProperties(validator, aP, instance, schema):
             error = f"{joined} {verb} not match any of the regexes: {patterns}"
             yield ValidationError(error)
         else:
-            error = "Additional properties are not allowed (%s %s unexpected)"
             yield ValidationError(error % extras_msg(sorted(extras, key=str)))
 
 
