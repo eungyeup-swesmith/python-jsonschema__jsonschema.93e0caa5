@@ -415,13 +415,13 @@ def create(
                 return
 
             if self._ref_resolver is not None:
-                evolved = self.evolve(schema=schema)
-            else:
                 if resolver is None:
                     resolver = self._resolver.in_subresource(
                         specification.create_resource(schema),
                     )
                 evolved = self.evolve(schema=schema, _resolver=resolver)
+            else:
+                evolved = self.evolve(schema=schema)
 
             for k, v in applicable_validators(schema):
                 validator = evolved.VALIDATORS.get(k)
