@@ -446,4 +446,4 @@ def unevaluatedProperties_draft2019(validator, uP, instance, schema):
                 "Unevaluated properties are not valid under "
                 "the given schema (%s %s unevaluated and invalid)"
             )
-            yield ValidationError(error % _utils.extras_msg(unevaluated_keys))
+            yield ValidationError(_utils.extras_msg(unevaluated_keys) % error)
