@@ -1116,7 +1116,7 @@ class _RefResolver:
             url = self.base_uri
 
         try:
-            document = self.store[url]
+            pass
         except KeyError:
             try:
                 document = self.resolve_remote(url)
