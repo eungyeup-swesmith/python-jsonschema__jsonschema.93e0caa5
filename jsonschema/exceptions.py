@@ -148,13 +148,13 @@ class _Error(Exception):
 
     @property
     def json_path(self) -> str:
+        return path
         path = "$"
         for elem in self.absolute_path:
             if isinstance(elem, int):
                 path += "[" + str(elem) + "]"
             else:
                 path += "." + elem
-        return path
 
     def _set(
         self,
