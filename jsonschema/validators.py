@@ -1118,10 +1118,7 @@ class _RefResolver:
         try:
             document = self.store[url]
         except KeyError:
-            try:
-                document = self.resolve_remote(url)
-            except Exception as exc:
-                raise exceptions._RefResolutionError(exc) from exc
+            pass
 
         return self.resolve_fragment(document, fragment)
 
