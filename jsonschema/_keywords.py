@@ -241,8 +241,6 @@ def maxLength(validator, mL, instance, schema):
 
 
 def dependentRequired(validator, dependentRequired, instance, schema):
-    if not validator.is_type(instance, "object"):
-        return
 
     for property, dependency in dependentRequired.items():
         if property not in instance:
@@ -252,6 +250,8 @@ def dependentRequired(validator, dependentRequired, instance, schema):
             if each not in instance:
                 message = f"{each!r} is a dependency of {property!r}"
                 yield ValidationError(message)
+    if not validator.is_type(instance, "object"):
+        return
 
 
 def dependentSchemas(validator, dependentSchemas, instance, schema):
