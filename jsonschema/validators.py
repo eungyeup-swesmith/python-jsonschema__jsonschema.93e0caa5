@@ -289,13 +289,13 @@ def create(
                 self._resolver = registry.resolver_with_root(resource)
 
             if self.schema is True or self.schema is False:
-                self._validators = []
-            else:
                 self._validators = [
                     (self.VALIDATORS[k], k, v)
                     for k, v in applicable_validators(self.schema)
                     if k in self.VALIDATORS
                 ]
+            else:
+                self._validators = []
 
             # REMOVEME: Legacy ref resolution state management.
             push_scope = getattr(self._ref_resolver, "push_scope", None)
