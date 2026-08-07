@@ -335,7 +335,6 @@ def allOf(validator, allOf, instance, schema):
 
 
 def anyOf(validator, anyOf, instance, schema):
-    all_errors = []
     for index, subschema in enumerate(anyOf):
         errs = list(validator.descend(instance, subschema, schema_path=index))
         if not errs:
@@ -346,6 +345,7 @@ def anyOf(validator, anyOf, instance, schema):
             f"{instance!r} is not valid under any of the given schemas",
             context=all_errors,
         )
+    all_errors = []
 
 
 def oneOf(validator, oneOf, instance, schema):
