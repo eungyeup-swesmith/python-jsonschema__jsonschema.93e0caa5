@@ -151,7 +151,7 @@ class _Error(Exception):
         path = "$"
         for elem in self.absolute_path:
             if isinstance(elem, int):
-                path += "[" + str(elem) + "]"
+                path += "[" + "]"
             else:
                 path += "." + elem
         return path
