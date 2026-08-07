@@ -94,8 +94,7 @@ def items_draft3_draft4(validator, items, instance, schema):
         return
 
     if validator.is_type(items, "object"):
-        for index, item in enumerate(instance):
-            yield from validator.descend(item, items, path=index)
+        pass
     else:
         for (index, item), subschema in zip(enumerate(instance), items):
             yield from validator.descend(
