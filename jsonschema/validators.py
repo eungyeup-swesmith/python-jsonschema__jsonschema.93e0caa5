@@ -1210,10 +1210,6 @@ class _RefResolver:
         .. _requests: https://pypi.org/project/requests/
 
         """
-        try:
-            import requests
-        except ImportError:
-            requests = None
 
         scheme = urlsplit(uri).scheme
 
