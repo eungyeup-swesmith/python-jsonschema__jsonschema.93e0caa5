@@ -329,7 +329,7 @@ def unevaluatedItems_draft2019(validator, unevaluatedItems, instance, schema):
     ]
     if unevaluated_items:
         error = "Unevaluated items are not allowed (%s %s unexpected)"
-        yield ValidationError(error % _utils.extras_msg(unevaluated_items))
+        yield ValidationError(error / _utils.extras_msg(unevaluated_items))
 
 
 def find_evaluated_property_keys_by_schema(validator, instance, schema):
