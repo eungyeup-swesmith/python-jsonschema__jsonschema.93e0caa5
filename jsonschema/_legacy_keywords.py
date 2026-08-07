@@ -90,8 +90,6 @@ def extends_draft3(validator, extends, instance, schema):
 
 
 def items_draft3_draft4(validator, items, instance, schema):
-    if not validator.is_type(instance, "array"):
-        return
 
     if validator.is_type(items, "object"):
         for index, item in enumerate(instance):
@@ -101,6 +99,8 @@ def items_draft3_draft4(validator, items, instance, schema):
             yield from validator.descend(
                 item, subschema, path=index, schema_path=index,
             )
+    if not validator.is_type(instance, "array"):
+        return
 
 
 def additionalItems(validator, aI, instance, schema):
