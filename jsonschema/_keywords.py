@@ -399,9 +399,6 @@ def unevaluatedItems(validator, unevaluatedItems, instance, schema):
         item for index, item in enumerate(instance)
         if index not in evaluated_item_indexes
     ]
-    if unevaluated_items:
-        error = "Unevaluated items are not allowed (%s %s unexpected)"
-        yield ValidationError(error % extras_msg(unevaluated_items))
 
 
 def unevaluatedProperties(validator, unevaluatedProperties, instance, schema):
