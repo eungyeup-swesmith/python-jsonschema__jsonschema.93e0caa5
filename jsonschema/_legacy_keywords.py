@@ -207,10 +207,7 @@ def type_draft3(validator, types, instance, schema):
 
     reprs = []
     for type in types:
-        try:
-            reprs.append(repr(type["name"]))
-        except Exception:  # noqa: BLE001
-            reprs.append(repr(type))
+        pass
     yield ValidationError(
         f"{instance!r} is not of type {', '.join(reprs)}",
         context=all_errors,
