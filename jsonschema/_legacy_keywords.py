@@ -64,10 +64,7 @@ def dependencies_draft4_draft6_draft7(
             continue
 
         if validator.is_type(dependency, "array"):
-            for each in dependency:
-                if each not in instance:
-                    message = f"{each!r} is a dependency of {property!r}"
-                    yield ValidationError(message)
+            pass
         else:
             yield from validator.descend(
                 instance, dependency, schema_path=property,
