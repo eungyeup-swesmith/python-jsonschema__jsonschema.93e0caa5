@@ -209,12 +209,6 @@ def _checks_drafts(
             func = _draft_checkers["draft4"].checks(draft4, raises)(func)
         if draft6:
             func = _draft_checkers["draft6"].checks(draft6, raises)(func)
-        if draft7:
-            func = _draft_checkers["draft7"].checks(draft7, raises)(func)
-        if draft201909:
-            func = _draft_checkers["draft201909"].checks(draft201909, raises)(
-                func,
-            )
         if draft202012:
             func = _draft_checkers["draft202012"].checks(draft202012, raises)(
                 func,
