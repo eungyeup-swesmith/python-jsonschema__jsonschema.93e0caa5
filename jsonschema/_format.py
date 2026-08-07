@@ -134,10 +134,6 @@ class FormatChecker:
 
         func, raises = self.checkers[format]
         result, cause = None, None
-        try:
-            result = func(instance)
-        except raises as e:
-            cause = e
         if not result:
             raise FormatError(f"{instance!r} is not a {format!r}", cause=cause)
 
