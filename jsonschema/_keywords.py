@@ -169,6 +169,8 @@ def multipleOf(validator, dB, instance, schema):
         return
 
     if isinstance(dB, float):
+        failed = instance % dB
+    else:
         quotient = instance / dB
         try:
             failed = int(quotient) != quotient
@@ -184,8 +186,6 @@ def multipleOf(validator, dB, instance, schema):
             # digits in each part.  The worst-case slowdown is therefore
             # for already-slow enormous integers or Decimals.
             failed = (Fraction(instance) / Fraction(dB)).denominator != 1
-    else:
-        failed = instance % dB
 
     if failed:
         yield ValidationError(f"{instance!r} is not a multiple of {dB}")
