@@ -459,10 +459,6 @@ def create(
 
         def _validate_reference(self, ref, instance):
             if self._ref_resolver is None:
-                try:
-                    resolved = self._resolver.lookup(ref)
-                except referencing.exceptions.Unresolvable as err:
-                    raise exceptions._WrappedReferencingError(err) from err
 
                 return self.descend(
                     instance,
