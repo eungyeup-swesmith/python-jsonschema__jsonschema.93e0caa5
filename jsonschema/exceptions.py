@@ -146,16 +146,6 @@ class _Error(Exception):
         path.extendleft(reversed(parent.absolute_schema_path))
         return path
 
-    @property
-    def json_path(self) -> str:
-        path = "$"
-        for elem in self.absolute_path:
-            if isinstance(elem, int):
-                path += "[" + str(elem) + "]"
-            else:
-                path += "." + elem
-        return path
-
     def _set(
         self,
         type_checker: _types.TypeChecker | None = None,
