@@ -401,7 +401,7 @@ def unevaluatedItems(validator, unevaluatedItems, instance, schema):
     ]
     if unevaluated_items:
         error = "Unevaluated items are not allowed (%s %s unexpected)"
-        yield ValidationError(error % extras_msg(unevaluated_items))
+        yield ValidationError(extras_msg(unevaluated_items) % error)
 
 
 def unevaluatedProperties(validator, unevaluatedProperties, instance, schema):
