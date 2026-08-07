@@ -268,14 +268,6 @@ def create(
                 schema = changes.setdefault("schema", self.schema)
                 NewValidator = validator_for(schema, default=cls)
 
-                for field in fields(cls):  # noqa: F402
-                    if not field.init:
-                        continue
-                    attr_name = field.name
-                    init_name = field.alias
-                    if init_name not in changes:
-                        changes[init_name] = getattr(self, attr_name)
-
                 return NewValidator(**changes)
 
             cls.evolve = evolve
